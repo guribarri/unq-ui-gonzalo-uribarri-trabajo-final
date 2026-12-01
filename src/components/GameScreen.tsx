@@ -1,0 +1,42 @@
+import { useGame } from '../hooks/useGame'
+import GameStats from './GameStats'
+import WordChain from './WordChain'
+import WordForm from './WordForm'
+
+function GameScreen() {
+  const { words, score, nextLetter, error, isValidating, submitWord, clearError } = useGame()
+
+  return (
+    <main className="container py-4">
+      <div className="col-lg-8 mx-auto d-flex flex-column gap-4">
+        <h1 className="text-center">
+          <i className="bi bi-link-45deg me-2" />
+          Palabras Encadenadas
+        </h1>
+
+        <GameStats score={score} wordCount={words.length} />
+
+        <div className="card">
+          <div className="card-body">
+            <WordForm
+              nextLetter={nextLetter}
+              error={error}
+              isValidating={isValidating}
+              onSubmit={submitWord}
+              onInputChange={clearError}
+            />
+          </div>
+        </div>
+
+        <div className="card">
+          <div className="card-header">Cadena</div>
+          <div className="card-body">
+            <WordChain words={words} />
+          </div>
+        </div>
+      </div>
+    </main>
+  )
+}
+
+export default GameScreen
