@@ -1,5 +1,8 @@
 import { useState } from 'react'
 import { validateWord } from '../services/wordApi'
+import { useTimer } from './useTimer'
+
+const TURN_SECONDS = 15
 
 const ONLY_LETTERS = /^[a-zñáéíóúü]+$/
 
@@ -17,6 +20,7 @@ export const useGame = () => {
   const [words, setWords] = useState<string[]>([])
   const [error, setError] = useState<string | null>(null)
   const [isValidating, setIsValidating] = useState(false)
+  const timer = useTimer(TURN_SECONDS)
 
   const lastWord = words.at(-1)
   const nextLetter = lastWord ? lastLetterOf(lastWord) : undefined
@@ -26,7 +30,7 @@ export const useGame = () => {
     if (!word) return 'Ingresá una palabra'
     if (!ONLY_LETTERS.test(word)) return 'Solo se permiten letras'
     if (nextLetter && firstLetterOf(word) !== nextLetter) {
-      return `Tiene que empezar con la letra "${nextLetter.toUpperCase()}"`
+      return `La palabra no respeta la regla de encadenamiento: tiene que empezar con la letra "${nextLetter.toUpperCase()}".`
     }
     return null
   }
@@ -34,7 +38,7 @@ export const useGame = () => {
   const submitWord = async (input: string): Promise<SubmitResult> => {
     const word = input.trim().toLowerCase().normalize('NFC')
     if (words.includes(word)) {
-      setError('La palabra ya fue usada')
+      setError('La palabra ya fue utilizada.')
       return 'alreadyUsed'
     }
 
@@ -47,12 +51,14 @@ export const useGame = () => {
     setIsValidating(true)
     try {
       const exists = await validateWord(word)
+      if (timer.hasExpired()) return 'rejected'
       if (!exists) {
-        setError('La palabra no existe')
+        setError('La palabra no existe.')
         return 'rejected'
       }
       setWords((previousWords) => [...previousWords, word])
       setError(null)
+      timer.restart()
       return 'accepted'
     } catch {
       setError('No se pudo validar la palabra, intentá de nuevo')
@@ -64,5 +70,15 @@ export const useGame = () => {
 
   const clearError = () => setError(null)
 
-  return { words, score, nextLetter, error, isValidating, submitWord, clearError }
+  return {
+    words,
+    score,
+    nextLetter,
+    error,
+    isValidating,
+    timeLeft: timer.timeLeft,
+    isGameOver: timer.isOver,
+    submitWord,
+    clearError,
+  }
 }

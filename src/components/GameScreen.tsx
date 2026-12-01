@@ -4,7 +4,17 @@ import WordChain from './WordChain'
 import WordForm from './WordForm'
 
 function GameScreen() {
-  const { words, score, nextLetter, error, isValidating, submitWord, clearError } = useGame()
+  const {
+    words,
+    score,
+    nextLetter,
+    error,
+    isValidating,
+    timeLeft,
+    isGameOver,
+    submitWord,
+    clearError,
+  } = useGame()
 
   return (
     <main className="container py-4">
@@ -14,7 +24,7 @@ function GameScreen() {
           Palabras Encadenadas
         </h1>
 
-        <GameStats score={score} wordCount={words.length} />
+        <GameStats score={score} wordCount={words.length} timeLeft={timeLeft} />
 
         <div className="card">
           <div className="card-body">
@@ -22,6 +32,7 @@ function GameScreen() {
               nextLetter={nextLetter}
               error={error}
               isValidating={isValidating}
+              disabled={isGameOver}
               onSubmit={submitWord}
               onInputChange={clearError}
             />

@@ -5,11 +5,19 @@ type WordFormProps = {
   nextLetter?: string
   error: string | null
   isValidating: boolean
+  disabled: boolean
   onSubmit: (word: string) => Promise<SubmitResult>
   onInputChange: () => void
 }
 
-function WordForm({ nextLetter, error, isValidating, onSubmit, onInputChange }: WordFormProps) {
+function WordForm({
+  nextLetter,
+  error,
+  isValidating,
+  disabled,
+  onSubmit,
+  onInputChange,
+}: WordFormProps) {
   const [input, setInput] = useState('')
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
@@ -23,17 +31,21 @@ function WordForm({ nextLetter, error, isValidating, onSubmit, onInputChange }: 
     if (result !== 'rejected') setInput('')
   }
 
+  const renderHint = () => {
+    if (disabled) return 'Se terminó el tiempo'
+    if (!nextLetter) return 'Escribí cualquier palabra para empezar la cadena'
+    return (
+      <>
+        La próxima palabra tiene que empezar con{' '}
+        <strong className="text-primary">{nextLetter.toUpperCase()}</strong>
+      </>
+    )
+  }
+
   return (
     <form onSubmit={handleSubmit}>
       <label htmlFor="word-input" className="form-label">
-        {nextLetter ? (
-          <>
-            La próxima palabra tiene que empezar con{' '}
-            <strong className="text-primary">{nextLetter.toUpperCase()}</strong>
-          </>
-        ) : (
-          'Escribí cualquier palabra para empezar la cadena'
-        )}
+        {renderHint()}
       </label>
       <div className="input-group">
         <input
@@ -45,12 +57,13 @@ function WordForm({ nextLetter, error, isValidating, onSubmit, onInputChange }: 
           autoFocus
           value={input}
           readOnly={isValidating}
+          disabled={disabled}
           onChange={handleChange}
         />
         <button
           type="submit"
           className="btn btn-primary"
-          disabled={isValidating || !input.trim()}
+          disabled={disabled || isValidating || !input.trim()}
         >
           {isValidating ? (
             <span className="spinner-border spinner-border-sm" aria-hidden="true" />

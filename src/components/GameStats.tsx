@@ -1,10 +1,11 @@
 type StatProps = {
   icon: string
   label: string
-  value: number
+  value: number | string
+  isWarning?: boolean
 }
 
-function Stat({ icon, label, value }: StatProps) {
+function Stat({ icon, label, value, isWarning = false }: StatProps) {
   return (
     <div className="col">
       <div className="card h-100 text-center">
@@ -13,7 +14,7 @@ function Stat({ icon, label, value }: StatProps) {
             <i className={`bi ${icon} me-1`} />
             {label}
           </div>
-          <div className="fs-3 fw-bold">{value}</div>
+          <div className={`fs-3 fw-bold ${isWarning ? 'text-danger' : ''}`}>{value}</div>
         </div>
       </div>
     </div>
@@ -23,13 +24,22 @@ function Stat({ icon, label, value }: StatProps) {
 type GameStatsProps = {
   score: number
   wordCount: number
+  timeLeft: number
 }
 
-function GameStats({ score, wordCount }: GameStatsProps) {
+const WARNING_SECONDS = 5
+
+function GameStats({ score, wordCount, timeLeft }: GameStatsProps) {
   return (
     <div className="row g-3">
       <Stat icon="bi-star-fill" label="Puntaje" value={score} />
       <Stat icon="bi-link-45deg" label="Palabras" value={wordCount} />
+      <Stat
+        icon="bi-hourglass-split"
+        label="Tiempo"
+        value={`${timeLeft}s`}
+        isWarning={timeLeft <= WARNING_SECONDS}
+      />
     </div>
   )
 }
