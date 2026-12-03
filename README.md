@@ -9,6 +9,7 @@ Juego de palabras encadenadas hecho en React para el Trabajo Final Integrador de
 - No se puede repetir una palabra durante la partida.
 - Cada letra de una palabra válida suma 1 punto.
 - Cada turno dura **15 segundos**: el contador arranca con la primera palabra y se reinicia con cada palabra válida. Si llega a 0, la partida termina.
+- Al terminar, se puede jugar otra partida.
 
 ## Tecnologías
 

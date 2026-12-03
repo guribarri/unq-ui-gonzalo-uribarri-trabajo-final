@@ -4,7 +4,11 @@ import GameStats from './GameStats'
 import WordChain from './WordChain'
 import WordForm from './WordForm'
 
-function GameScreen() {
+type GameScreenProps = {
+  onPlayAgain: () => void
+}
+
+function GameScreen({ onPlayAgain }: GameScreenProps) {
   const {
     words,
     score,
@@ -28,7 +32,7 @@ function GameScreen() {
         <GameStats score={score} wordCount={words.length} timeLeft={timeLeft} />
 
         {isGameOver ? (
-          <GameOver score={score} wordCount={words.length} />
+          <GameOver score={score} wordCount={words.length} onPlayAgain={onPlayAgain} />
         ) : (
           <div className="card">
             <div className="card-body">

@@ -15,9 +15,10 @@ function Result({ label, value }: ResultProps) {
 type GameOverProps = {
   score: number
   wordCount: number
+  onPlayAgain: () => void
 }
 
-function GameOver({ score, wordCount }: GameOverProps) {
+function GameOver({ score, wordCount, onPlayAgain }: GameOverProps) {
   return (
     <div className="card border-danger text-center" role="status">
       <div className="card-body">
@@ -28,6 +29,15 @@ function GameOver({ score, wordCount }: GameOverProps) {
           <Result label="Palabras encadenadas" value={wordCount} />
           <Result label="Puntaje final" value={score} />
         </div>
+        <button
+          type="button"
+          className="btn btn-primary btn-lg mt-3"
+          autoFocus
+          onClick={onPlayAgain}
+        >
+          <i className="bi bi-arrow-repeat me-2" />
+          Jugar de nuevo
+        </button>
       </div>
     </div>
   )
