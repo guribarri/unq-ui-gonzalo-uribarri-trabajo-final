@@ -17,6 +17,8 @@ const lastLetterOf = (word: string) => removeAccents(word).at(-1)
 export type SubmitResult = 'accepted' | 'alreadyUsed' | 'rejected'
 
 export const useGame = () => {
+  // Identifica la partida (momento en que empezó), para guardarla en el top 10.
+  const [gameId] = useState(() => Date.now())
   const [words, setWords] = useState<string[]>([])
   const [error, setError] = useState<string | null>(null)
   const [isValidating, setIsValidating] = useState(false)
@@ -71,6 +73,7 @@ export const useGame = () => {
   const clearError = () => setError(null)
 
   return {
+    gameId,
     words,
     score,
     nextLetter,

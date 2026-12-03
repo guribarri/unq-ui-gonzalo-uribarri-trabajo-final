@@ -15,10 +15,11 @@ function Result({ label, value }: ResultProps) {
 type GameOverProps = {
   score: number
   wordCount: number
+  isTopScore: boolean
   onPlayAgain: () => void
 }
 
-function GameOver({ score, wordCount, onPlayAgain }: GameOverProps) {
+function GameOver({ score, wordCount, isTopScore, onPlayAgain }: GameOverProps) {
   return (
     <div className="card border-danger text-center" role="status">
       <div className="card-body">
@@ -29,6 +30,14 @@ function GameOver({ score, wordCount, onPlayAgain }: GameOverProps) {
           <Result label="Palabras encadenadas" value={wordCount} />
           <Result label="Puntaje final" value={score} />
         </div>
+        {isTopScore && (
+          <div className="mt-3">
+            <span className="badge text-bg-warning fs-6">
+              <i className="bi bi-trophy-fill me-2" />
+              ¡Entraste al top 10!
+            </span>
+          </div>
+        )}
         <button
           type="button"
           className="btn btn-primary btn-lg mt-3"
