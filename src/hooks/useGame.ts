@@ -14,6 +14,10 @@ const firstLetterOf = (word: string) => removeAccents(word).at(0)
 
 const lastLetterOf = (word: string) => removeAccents(word).at(-1)
 
+// La API ignora los tildes, así que "árbol" y "arbol" cuentan como la misma palabra.
+const isSameWord = (first: string, second: string) =>
+  removeAccents(first) === removeAccents(second)
+
 export type SubmitResult = 'accepted' | 'alreadyUsed' | 'rejected'
 
 export const useGame = () => {
@@ -29,8 +33,8 @@ export const useGame = () => {
   const score = words.reduce((total, word) => total + word.length, 0)
 
   const getRuleError = (word: string): string | null => {
-    if (!word) return 'Ingresá una palabra'
-    if (!ONLY_LETTERS.test(word)) return 'Solo se permiten letras'
+    if (!word) return 'Ingresá una palabra.'
+    if (!ONLY_LETTERS.test(word)) return 'Solo se permiten letras.'
     if (nextLetter && firstLetterOf(word) !== nextLetter) {
       return `La palabra no respeta la regla de encadenamiento: tiene que empezar con la letra "${nextLetter.toUpperCase()}".`
     }
@@ -39,7 +43,7 @@ export const useGame = () => {
 
   const submitWord = async (input: string): Promise<SubmitResult> => {
     const word = input.trim().toLowerCase().normalize('NFC')
-    if (words.includes(word)) {
+    if (words.some((usedWord) => isSameWord(usedWord, word))) {
       setError('La palabra ya fue utilizada.')
       return 'alreadyUsed'
     }
@@ -63,7 +67,7 @@ export const useGame = () => {
       timer.restart()
       return 'accepted'
     } catch {
-      setError('No se pudo validar la palabra, intentá de nuevo')
+      setError('No se pudo validar la palabra, intentá de nuevo.')
       return 'rejected'
     } finally {
       setIsValidating(false)
