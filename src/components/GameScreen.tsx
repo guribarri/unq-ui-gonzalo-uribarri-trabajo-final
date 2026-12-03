@@ -1,4 +1,5 @@
 import { useGame } from '../hooks/useGame'
+import GameOver from './GameOver'
 import GameStats from './GameStats'
 import WordChain from './WordChain'
 import WordForm from './WordForm'
@@ -26,18 +27,21 @@ function GameScreen() {
 
         <GameStats score={score} wordCount={words.length} timeLeft={timeLeft} />
 
-        <div className="card">
-          <div className="card-body">
-            <WordForm
-              nextLetter={nextLetter}
-              error={error}
-              isValidating={isValidating}
-              disabled={isGameOver}
-              onSubmit={submitWord}
-              onInputChange={clearError}
-            />
+        {isGameOver ? (
+          <GameOver score={score} wordCount={words.length} />
+        ) : (
+          <div className="card">
+            <div className="card-body">
+              <WordForm
+                nextLetter={nextLetter}
+                error={error}
+                isValidating={isValidating}
+                onSubmit={submitWord}
+                onInputChange={clearError}
+              />
+            </div>
           </div>
-        </div>
+        )}
 
         <div className="card">
           <div className="card-header">Cadena</div>

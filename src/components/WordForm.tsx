@@ -5,7 +5,6 @@ type WordFormProps = {
   nextLetter?: string
   error: string | null
   isValidating: boolean
-  disabled: boolean
   onSubmit: (word: string) => Promise<SubmitResult>
   onInputChange: () => void
 }
@@ -14,7 +13,6 @@ function WordForm({
   nextLetter,
   error,
   isValidating,
-  disabled,
   onSubmit,
   onInputChange,
 }: WordFormProps) {
@@ -32,7 +30,6 @@ function WordForm({
   }
 
   const renderHint = () => {
-    if (disabled) return 'Se terminó el tiempo'
     if (!nextLetter) return 'Escribí cualquier palabra para empezar la cadena'
     return (
       <>
@@ -57,13 +54,12 @@ function WordForm({
           autoFocus
           value={input}
           readOnly={isValidating}
-          disabled={disabled}
           onChange={handleChange}
         />
         <button
           type="submit"
           className="btn btn-primary"
-          disabled={disabled || isValidating || !input.trim()}
+          disabled={isValidating || !input.trim()}
         >
           {isValidating ? (
             <span className="spinner-border spinner-border-sm" aria-hidden="true" />

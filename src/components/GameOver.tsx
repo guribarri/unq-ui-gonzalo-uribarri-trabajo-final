@@ -1,0 +1,36 @@
+type ResultProps = {
+  label: string
+  value: number
+}
+
+function Result({ label, value }: ResultProps) {
+  return (
+    <div className="col">
+      <div className="small text-body-secondary">{label}</div>
+      <div className="display-6 fw-bold">{value}</div>
+    </div>
+  )
+}
+
+type GameOverProps = {
+  score: number
+  wordCount: number
+}
+
+function GameOver({ score, wordCount }: GameOverProps) {
+  return (
+    <div className="card border-danger text-center" role="status">
+      <div className="card-body">
+        <i className="bi bi-hourglass-bottom fs-1 text-danger" />
+        <h2 className="h3 mt-2 mb-1">¡Se terminó el tiempo!</h2>
+        <p className="text-body-secondary">Fin de la partida</p>
+        <div className="row">
+          <Result label="Palabras encadenadas" value={wordCount} />
+          <Result label="Puntaje final" value={score} />
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default GameOver
